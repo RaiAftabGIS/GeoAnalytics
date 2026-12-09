@@ -1,0 +1,21 @@
+Dataset,Weights_Model,LISA_Cluster,Number_of_Tehsils,Percentage
+Original,Distance_Band,HH,21,3.790613718411552
+Original,Distance_Band,HL,1,0.18050541516245489
+Original,Distance_Band,LH,21,3.790613718411552
+Original,Distance_Band,LL,187,33.754512635379065
+Original,Distance_Band,Not Significant,324,58.48375451263538
+Original,KNN_k6,HH,22,3.9711191335740073
+Original,KNN_k6,HL,1,0.18050541516245489
+Original,KNN_k6,LH,8,1.444043321299639
+Original,KNN_k6,LL,142,25.63176895306859
+Original,KNN_k6,Not Significant,381,68.7725631768953
+Randomized,Distance_Band,HH,24,4.332129963898916
+Randomized,Distance_Band,HL,10,1.8050541516245486
+Randomized,Distance_Band,LH,18,3.2490974729241873
+Randomized,Distance_Band,LL,100,18.050541516245488
+Randomized,Distance_Band,Not Significant,402,72.56317689530685
+Randomized,KNN_k6,HH,21,3.790613718411552
+Randomized,KNN_k6,HL,3,0.5415162454873645
+Randomized,KNN_k6,LH,11,1.9855595667870036
+Randomized,KNN_k6,LL,67,12.093862815884476
+Randomized,KNN_k6,Not Significant,452,81.58844765342961

@@ -1,0 +1,13 @@
+Dataset,Weights_Model,Hotspot_Class,Number_of_Tehsils,Percentage
+Original,Distance_Band,Cold Spot,167,30.144404332129966
+Original,Distance_Band,Hot Spot,41,7.400722021660649
+Original,Distance_Band,Not Significant,346,62.454873646209386
+Original,KNN_k6,Cold Spot,119,21.48014440433213
+Original,KNN_k6,Hot Spot,28,5.054151624548736
+Original,KNN_k6,Not Significant,407,73.46570397111914
+Randomized,Distance_Band,Cold Spot,43,7.761732851985561
+Randomized,Distance_Band,Hot Spot,42,7.581227436823104
+Randomized,Distance_Band,Not Significant,469,84.65703971119135
+Randomized,KNN_k6,Cold Spot,16,2.888086642599278
+Randomized,KNN_k6,Hot Spot,22,3.9711191335740073
+Randomized,KNN_k6,Not Significant,516,93.14079422382672

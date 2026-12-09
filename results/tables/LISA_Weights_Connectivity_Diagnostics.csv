@@ -1,0 +1,3 @@
+Weights_Model,Number_of_Tehsils,Minimum_Neighbours,Maximum_Neighbours,Mean_Neighbours,Number_of_Islands,Connected_Components
+KNN_k6,554,6,6,6.0,0,1
+Distance_Band,554,1,92,41.332129963898915,0,1
