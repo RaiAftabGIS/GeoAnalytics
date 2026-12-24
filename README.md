@@ -1,4 +1,4 @@
-# Pakistan GeoAnalytics
+# GeoAnalytics
 ### Spatial Autocorrelation and Population Randomization Analysis Across Pakistan
 
 ## 1. Project Overview
