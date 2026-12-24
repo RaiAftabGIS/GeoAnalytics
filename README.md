@@ -89,8 +89,7 @@ The H3 hierarchical hexagonal spatial indexing system is used to visualize popul
 
 ![H3 Resolution 6](maps/2D/Pakistan_H3_Res6_Population.png)
 
-**Methodological Note:** H3 resolutions 4, 5, and 6 are used for visualization and spatial-scale comparison only. They are not used as the analytical basis for Moran's I calculations.
-
+**Methodological Note:** H3 resolutions 4, 5, and 6 are used for visualization and spatial-scale comparison only. They are not used as the analytical basis for Moran's I calculation.
 ## 7. Spatial Weights and Statistical Framework
 
 Two spatial weights models are applied:
