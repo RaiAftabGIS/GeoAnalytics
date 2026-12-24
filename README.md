@@ -1,4 +1,4 @@
-# GeoAnalytics
+# Pakistan GeoAnalytics
 ### Spatial Autocorrelation and Population Randomization Analysis Across Pakistan
 
 ## 1. Project Overview
@@ -88,4 +88,261 @@ Two spatial weights models are applied:
 - **K-Nearest Neighbours (KNN, k = 6):** Connects each tehsil to its six nearest neighbours.
 - **Distance-Band:** Defines neighbouring tehsils using a specified distance threshold.
 
-### Spatial
+### Spatial Weights Diagnostics
+
+| Model | Tehsils | Islands | Connected Components | Mean Neighbours |
+|---|---:|---:|---:|---:|
+| KNN (k=6) | 554 | 0 | 1 | 6.00 |
+| Distance-Band | 554 | 0 | 1 | 41.33 |
+
+![Neighbour Connectivity](results/figures/Graph_3_Neighbour_Connectivity.png)
+
+## 8. Global Moran's I Analysis
+
+Global Moran's I measures overall spatial autocorrelation in tehsil-level population counts.
+
+The analysis compares original and randomized population distributions under KNN and Distance-Band spatial weights, using 999 permutations.
+
+### Global Moran's I Results
+
+| Dataset | Spatial Weights | Moran's I | Z-Score | P-Value |
+|---|---|---:|---:|---:|
+| Original | KNN (k=6) | 0.355931 | 15.628736 | 0.001 |
+| Randomized | KNN (k=6) | -0.020133 | -0.811300 | 0.204 |
+| Original | Distance-Band | 0.256360 | 24.916361 | 0.001 |
+| Randomized | Distance-Band | -0.006907 | -0.466961 | 0.323 |
+
+### Interpretation
+
+- Original population shows positive and statistically significant spatial autocorrelation under both spatial weights models.
+- Randomized population values produce Moran's I values close to zero.
+- Randomized results are not statistically significant at the 0.05 significance level.
+- The observed population distribution contains spatial structure that is substantially reduced after randomization.
+
+### Moran's I Comparison
+
+**KNN (k=6)**
+
+![Moran's I KNN Comparison](results/figures/Morans_I_KNN_6_Original_vs_Randomized.png)
+
+**Distance-Band**
+
+![Moran's I Distance Band Comparison](results/figures/Morans_I_Distance_Band_Original_vs_Randomized.png)
+
+### Moran Scatterplots
+
+**KNN (k=6)**
+
+![Moran Scatterplot KNN](results/figures/Morans_Scatterplot_KNN_6.png)
+
+**Distance-Band**
+
+![Moran Scatterplot Distance Band](results/figures/Morans_Scatterplot_Distance_Band.png)
+
+### Permutation Distributions
+
+**KNN (k=6)**
+
+![Permutation Distribution KNN](results/figures/Permutation_Original_KNN_6.png)
+
+**Distance-Band**
+
+![Permutation Distribution Distance Band](results/figures/Permutation_Original_Distance_Band.png)
+
+### Z-Score Analysis
+
+![Moran Z Score KNN](results/figures/Morans_ZScore_KNN_6.png)
+
+![Moran Z Score Distance Band](results/figures/Morans_ZScore_Distance_Band.png)
+
+## 9. Local Moran's I (LISA) Analysis
+
+Local Moran's I identifies local spatial clusters and spatial outliers using tehsil-level population density.
+
+The four cluster categories are:
+
+- **High-High (HH):** High-value locations surrounded by high-value neighbours.
+- **Low-Low (LL):** Low-value locations surrounded by low-value neighbours.
+- **High-Low (HL):** High-value locations surrounded by low-value neighbours.
+- **Low-High (LH):** Low-value locations surrounded by high-value neighbours.
+
+### LISA Cluster Summary
+
+| Dataset | Weights | HH | LL | HL | LH | Not Significant |
+|---|---|---:|---:|---:|---:|---:|
+| Original | KNN | 3.97% | 25.63% | 0.18% | 1.44% | 68.77% |
+| Randomized | KNN | 3.79% | 12.09% | 0.54% | 1.99% | 81.59% |
+| Original | Distance-Band | 3.79% | 33.75% | 0.18% | 3.79% | 58.48% |
+| Randomized | Distance-Band | 4.33% | 18.05% | 1.81% | 3.25% | 72.56% |
+
+### LISA Maps
+
+**Original Population — KNN**
+
+![LISA Original KNN](maps/2D/local_morans_originol_knn.png)
+
+**Original Population — Distance-Band**
+
+![LISA Original Distance Band](maps/2D/local_morans_originol_distance.png)
+
+**Randomized Population — KNN**
+
+![LISA Randomized KNN](maps/2D/local_morans_random_knn.png)
+
+**Randomized Population — Distance-Band**
+
+![LISA Randomized Distance Band](maps/2D/local_morans_random_distance.png)
+
+### Interpretation
+
+The original population distribution has a higher Low-Low cluster percentage than the randomized distribution under both spatial weights models.
+
+The share of statistically non-significant tehsils increases in the randomized dataset, indicating reduced local clustering structure.
+
+## 10. Getis-Ord Gi* Hot Spot Analysis
+
+Getis-Ord Gi* identifies statistically significant hot spots and cold spots using tehsil-level population density.
+
+The results are classified into Hot Spot, Cold Spot, and Not Significant.
+
+### Getis-Ord Gi* Summary
+
+| Dataset | Weights | Hot Spots | Cold Spots | Not Significant |
+|---|---|---:|---:|---:|
+| Original | KNN | 5.05% | 21.48% | 73.47% |
+| Randomized | KNN | 3.97% | 2.89% | 93.14% |
+| Original | Distance-Band | 7.40% | 30.14% | 62.45% |
+| Randomized | Distance-Band | 7.58% | 7.76% | 84.66% |
+
+### Getis-Ord Gi* Maps
+
+**Original Population — KNN**
+
+![Getis Original KNN](maps/2D/Getis_original_knn.png)
+
+**Original Population — Distance-Band**
+
+![Getis Original Distance Band](maps/2D/Getis_origional_distance.png)
+
+**Randomized Population — KNN**
+
+![Getis Randomized KNN](maps/2D/Getis_random_knn.png)
+
+**Randomized Population — Distance-Band**
+
+![Getis Randomized Distance-Band](maps/2D/Getis_random_distance.png)
+
+### Interpretation
+
+The original population distribution shows a higher proportion of cold spots than the randomized distribution under both spatial weights models.
+
+The percentage of non-significant tehsils also increases after randomization, reaching 93.14% under KNN.
+
+## 11. Elevation Visualization and Randomization
+
+Original elevation data from the SRTM Digital Elevation Model are visualized in 2D and 3D.
+
+A pixel-level randomization is performed by shuffling valid elevation values while retaining NoData locations, raster dimensions, CRS, and extent.
+
+Original and randomized elevation surfaces are compared visually.
+
+Elevation randomization is a separate visualization experiment; elevation Moran's I analysis is not performed in this project.
+
+## 12. Key Research Findings
+
+1. **Positive Global Spatial Autocorrelation:** Original tehsil-level population counts show significant positive spatial autocorrelation under both KNN and Distance-Band models.
+2. **Randomization Effect:** Randomized population distributions produce Moran's I values close to zero and non-significant permutation results.
+3. **Local Cluster Differences:** Original population data show a higher Low-Low cluster percentage than randomized data under both spatial weights models.
+4. **Hot Spot and Cold Spot Patterns:** The original distribution contains a higher proportion of cold spots, while randomized data show a larger non-significant share.
+5. **Spatial Weights Connectivity:** Both KNN and Distance-Band models connect all 554 tehsils without islands.
+6. **Multi-Scale Visualization:** H3 resolutions 4, 5, and 6 provide different spatial scales for examining population distribution.
+7. **Population Validation:** H3 population aggregation closely matches the WorldPop raster total, with a reported difference of approximately 0.0% after rounding.
+
+## 13. Key Concepts
+
+| Concept | Description |
+|---|---|
+| Spatial Autocorrelation | Measures spatial similarity or dissimilarity. |
+| H3 Hexagonal Grid | Hierarchical hexagonal spatial indexing system. |
+| Population Randomization | Shuffling population values among fixed tehsil geometries. |
+| Global Moran's I | Measures overall spatial autocorrelation. |
+| KNN | Defines neighbours using nearest spatial units. |
+| Distance-Band | Defines neighbours using a distance threshold. |
+| Moran Scatterplot | Visualizes a variable against its spatial lag. |
+| Z-Score | Measures deviation from an expected statistic in standard deviations. |
+| P-Value | Quantifies evidence against a null hypothesis. |
+| LISA | Identifies local spatial clusters and outliers. |
+| Getis-Ord Gi* | Identifies statistically significant hot and cold spots. |
+
+## 14. Repository Structure
+
+```text
+GeoAnalytics/
+│
+├── data/
+├── notebooks/
+├── maps/
+│   ├── 2D/
+│   └── 3D/
+│
+├── results/
+│   ├── figures/
+│   └── tables/
+│
+├── spatial_statistics/
+│   ├── local_moran/
+│   └── getis_ord_gi/
+│
+├── README.md
+├── LICENSE
+└── .gitignore
+```
+
+## 15. Technologies and Tools
+
+| Category | Tools |
+|---|---|
+| Programming | Python |
+| Data Processing | Pandas, NumPy |
+| Geospatial Analysis | GeoPandas, Rasterio |
+| Spatial Statistics | PySAL, ESDA |
+| Spatial Indexing | H3 |
+| Visualization | Matplotlib |
+| Remote Sensing | Google Earth Engine |
+| GIS Software | ArcGIS Pro |
+| Environment | Google Colab |
+
+## 16. Research Question
+
+How does the spatial arrangement of original tehsil-level population differ from a randomized population distribution, and how do different spatial weights models (KNN and Distance-Band) influence the detection of global and local spatial autocorrelation across Pakistan?
+
+## 17. Project Status
+
+The following components have been completed:
+
+- Population data preparation and validation.
+- District and tehsil-level population analysis.
+- H3 multi-resolution visualization.
+- Tehsil-level population randomization.
+- Spatial weights construction and diagnostics.
+- Global Moran's I and permutation testing.
+- Local Moran's I (LISA).
+- Getis-Ord Gi* hot spot analysis.
+- Original and randomized elevation visualization.
+- Analytical maps, graphs, and statistical result tables.
+
+## 18. License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+## 19. Author
+
+**Rai Aftab**  
+BS 7th Semester, CGIS  
+University of the Punjab, Lahore, Pakistan
+
+**Research Interests:** GIS Development, Geospatial Data Science, Remote Sensing, Spatial Machine Learning, and Web GIS.
+
+---
+
+*This repository is intended for academic research, geospatial learning, data analytics, and professional portfolio development.*
