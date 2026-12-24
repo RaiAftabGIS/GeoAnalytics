@@ -5,7 +5,7 @@
 
 Pakistan GeoAnalytics is a geospatial research and data analytics project investigating population distribution, spatial autocorrelation, geographical patterns, and elevation across Pakistan.
 
-The project integrates population data processing, exploratory spatial analysis, H3 hexagonal grid visualization, tehsil-level population randomization, spatial statistical modelling, and 2D/3D elevation visualization.
+The project integrates population data processing, exploratory spatial analysis, H3 hexagonal grid visualization, tehsil-level population randomization, spatial statistical modelling, and elevation visualization.
 
 A comparative analytical framework is developed to examine differences between observed and randomized population distributions using Global Moran's I, Local Moran's I (LISA), and Getis-Ord Gi* statistics.
 
@@ -20,8 +20,7 @@ A comparative analytical framework is developed to examine differences between o
 - Detect statistically significant hot spots and cold spots using Getis-Ord Gi*.
 - Compare K-Nearest Neighbours and Distance-Band spatial weights.
 - Compare original and randomized spatial patterns.
-- Analyze and visualize elevation using SRTM DEM.
-- Compare original and randomized elevation surfaces in 2D and 3D.
+- Visualize original and randomized elevation surfaces in 2D and 3D.
 
 ## 3. Study Area and Data Sources
 
@@ -31,7 +30,7 @@ The study covers Pakistan and uses administrative boundaries at district and teh
 |---|---|---|
 | Population Estimates | WorldPop 2023 | Population distribution |
 | Administrative Boundaries | geoBoundaries | District and tehsil analysis |
-| Digital Elevation Model | SRTM | Elevation analysis and visualization |
+| Digital Elevation Model | SRTM | Elevation visualization |
 
 Large raster datasets are not included in this repository because of their file sizes.
 
@@ -51,6 +50,8 @@ Population data were processed using administrative boundaries and zonal statist
 The H3 allocation covered 24,019,084 population raster pixels, with a reported difference of approximately 0.0% after rounding.
 
 ## 5. Population Distribution Analysis
+
+Population distribution is examined at district, tehsil, and H3 spatial scales.
 
 ### District Population Density
 
@@ -128,39 +129,35 @@ The analysis compares original and randomized population distributions under KNN
 - Randomized results are not statistically significant at the 0.05 significance level.
 - The observed population distribution contains spatial structure that is substantially reduced after randomization.
 
-### Moran's I Comparison
-
-**KNN (k=6)**
+### Moran's I Comparison — KNN
 
 ![Moran's I KNN Comparison](results/figures/Morans_I_KNN_6_Original_vs_Randomized.png)
 
-**Distance-Band**
+### Moran's I Comparison — Distance-Band
 
 ![Moran's I Distance Band Comparison](results/figures/Morans_I_Distance_Band_Original_vs_Randomized.png)
 
-### Moran Scatterplots
-
-**KNN (k=6)**
+### Moran Scatterplots — KNN
 
 ![Moran Scatterplot KNN](results/figures/Morans_Scatterplot_KNN_6.png)
 
-**Distance-Band**
+### Moran Scatterplots — Distance-Band
 
 ![Moran Scatterplot Distance Band](results/figures/Morans_Scatterplot_Distance_Band.png)
 
-### Permutation Distributions
-
-**KNN (k=6)**
+### Permutation Distributions — KNN
 
 ![Permutation Distribution KNN](results/figures/Permutation_Original_KNN_6.png)
 
-**Distance-Band**
+### Permutation Distributions — Distance-Band
 
 ![Permutation Distribution Distance Band](results/figures/Permutation_Original_Distance_Band.png)
 
-### Z-Score Analysis
+### Z-Score Analysis — KNN
 
 ![Moran Z Score KNN](results/figures/Morans_ZScore_KNN_6.png)
+
+### Z-Score Analysis — Distance-Band
 
 ![Moran Z Score Distance Band](results/figures/Morans_ZScore_Distance_Band.png)
 
@@ -247,51 +244,45 @@ The original population distribution shows a higher proportion of cold spots tha
 
 The percentage of non-significant tehsils also increases after randomization, reaching 93.14% under KNN.
 
-## 11. Elevation Analysis — 2D
+## 11. Elevation Visualization and Randomization
 
-The SRTM Digital Elevation Model (DEM) is used to visualize elevation patterns across Pakistan. Original and randomized elevation surfaces are compared to examine changes in their spatial arrangement.
+Original elevation data from the SRTM Digital Elevation Model are visualized in 2D and 3D.
 
-### Original Elevation Map
+A pixel-level randomization is performed by shuffling valid elevation values while retaining NoData locations, raster dimensions, CRS, and extent.
 
-![Original Elevation](maps/2D/Pakistan_Elevation_Map_Final.png)
+Original and randomized elevation surfaces are compared visually.
 
-### Randomized Elevation Map
+### 2D Elevation Maps
 
-![Randomized Elevation](maps/2D/Pakistan_Elevation_Randomized_Map.png)
+**Original Elevation**
 
-### Original vs Randomized Elevation
+![Original Elevation Map](maps/2D/Pakistan_Elevation_Map_Final.png)
 
-![Elevation Comparison](maps/2D/Pakistan_Elevation_Original_vs_Randomized.png)
+**Randomized Elevation**
 
-## 12. 3D Elevation Visualization
+![Randomized Elevation Map](maps/2D/Pakistan_Elevation_Randomized_Map.png)
 
-Three-dimensional visualization is used to examine the terrain structure and compare original and randomized elevation surfaces.
+**Original vs Randomized Elevation**
 
-### Original Elevation — 3D
+![Original vs Randomized Elevation](maps/2D/Pakistan_Elevation_Original_vs_Randomized.png)
+
+### 3D Elevation Maps
+
+**Original Elevation — 3D**
 
 ![Original Elevation 3D](maps/3D/Pakistan_Original_Elevation_3D.png)
 
-### Randomized Elevation — 3D
+**Randomized Elevation — 3D**
 
 ![Randomized Elevation 3D](maps/3D/Pakistan_Randomized_Elevation_3D.png)
 
-### Original vs Randomized Elevation — 3D
+**Original vs Randomized Elevation — 3D**
 
-![Original vs Randomized 3D](maps/3D/Pakistan_Original_vs_Randomized_3D.png)
-
-### Elevation Randomization Method
-
-Elevation randomization is performed by shuffling valid raster elevation values while preserving:
-
-- NoData locations.
-- Raster dimensions.
-- Coordinate Reference System (CRS).
-- Spatial extent.
-- Original elevation value distribution.
+![Original vs Randomized Elevation 3D](maps/3D/Pakistan_Original_vs_Randomized_3D.png)
 
 **Methodological Note:** Elevation randomization is a separate visualization experiment. Elevation Moran's I analysis is not performed in this project.
 
-## 13. Key Research Findings
+## 12. Key Research Findings
 
 1. **Positive Global Spatial Autocorrelation:** Original tehsil-level population counts show significant positive spatial autocorrelation under both KNN and Distance-Band models.
 2. **Randomization Effect:** Randomized population distributions produce Moran's I values close to zero and non-significant permutation results.
@@ -300,9 +291,9 @@ Elevation randomization is performed by shuffling valid raster elevation values 
 5. **Spatial Weights Connectivity:** Both KNN and Distance-Band models connect all 554 tehsils without islands.
 6. **Multi-Scale Visualization:** H3 resolutions 4, 5, and 6 provide different spatial scales for examining population distribution.
 7. **Population Validation:** H3 population aggregation closely matches the WorldPop raster total, with a reported difference of approximately 0.0% after rounding.
-8. **Elevation Visualization:** Original and randomized SRTM elevation surfaces are compared through 2D and 3D visualizations.
+8. **Elevation Visualization:** Original and randomized elevation surfaces are compared through 2D and 3D visualizations.
 
-## 14. Key Concepts
+## 13. Key Concepts
 
 | Concept | Description |
 |---|---|
@@ -317,19 +308,14 @@ Elevation randomization is performed by shuffling valid raster elevation values 
 | P-Value | Quantifies evidence against a null hypothesis. |
 | LISA | Identifies local spatial clusters and outliers. |
 | Getis-Ord Gi* | Identifies statistically significant hot and cold spots. |
-| DEM | Digital Elevation Model representing terrain elevation. |
-| Raster Randomization | Shuffling valid raster values while preserving raster structure. |
-| 3D Terrain Visualization | Represents elevation surfaces in three dimensions. |
 
-## 15. Repository Structure
+## 14. Repository Structure
 
 ```text
 GeoAnalytics/
 │
 ├── data/
-│
 ├── notebooks/
-│
 ├── maps/
 │   ├── 2D/
 │   └── 3D/
@@ -347,7 +333,7 @@ GeoAnalytics/
 └── .gitignore
 ```
 
-## 16. Technologies and Tools
+## 15. Technologies and Tools
 
 | Category | Tools |
 |---|---|
@@ -361,11 +347,11 @@ GeoAnalytics/
 | GIS Software | ArcGIS Pro |
 | Environment | Google Colab |
 
-## 17. Research Question
+## 16. Research Question
 
 How does the spatial arrangement of original tehsil-level population differ from a randomized population distribution, and how do different spatial weights models (KNN and Distance-Band) influence the detection of global and local spatial autocorrelation across Pakistan?
 
-## 18. Project Status
+## 17. Project Status
 
 The following components have been completed:
 
@@ -378,14 +364,14 @@ The following components have been completed:
 - Local Moran's I (LISA).
 - Getis-Ord Gi* hot spot analysis.
 - Original and randomized elevation visualization.
-- 2D and 3D elevation surface visualization.
+- 2D and 3D elevation maps.
 - Analytical maps, graphs, and statistical result tables.
 
-## 19. License
+## 18. License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
-## 20. Author
+## 19. Author
 
 **Rai Aftab**  
 BS 7th Semester, CGIS  
