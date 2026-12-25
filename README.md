@@ -1,13 +1,13 @@
-# GeoAnalytics
+# Pakistan GeoAnalytics
 ### Spatial Autocorrelation and Population Randomization Analysis Across Pakistan
 
 ## 1. Project Overview
 
 Pakistan GeoAnalytics is a geospatial research project investigating population distribution, spatial autocorrelation, and geographical patterns across Pakistan.
 
-The project uses administrative boundaries, WorldPop population data, spatial statistical techniques, H3 hexagonal indexing, and SRTM elevation data to examine geographical patterns and compare original and randomized datasets.
+The project combines administrative boundary data, WorldPop population estimates, spatial statistical techniques, H3 hexagonal indexing, and SRTM elevation data to examine geographical patterns and compare original and randomized datasets.
 
-The analysis combines Python-based geospatial processing, spatial statistics, and GIS visualization.
+The workflow integrates Python-based geospatial processing, spatial statistics, raster analysis, and GIS visualization.
 
 ## 2. Research Objectives
 
@@ -21,6 +21,7 @@ The main objectives are:
 - Compare original and randomized population distributions.
 - Visualize population using H3 resolutions 4, 5, and 6.
 - Examine original and randomized elevation patterns.
+- Present spatial statistical results through maps, graphs, and 3D visualizations.
 
 ## 3. Study Area and Data Sources
 
@@ -63,7 +64,7 @@ Small differences between administrative aggregations and raster totals may aris
 
 ## 5. Population Distribution Analysis
 
-Population distribution is examined using administrative-level population maps and H3 spatial representations.
+Population distribution is examined through population maps and spatial aggregation.
 
 ### Original Population Distribution
 
@@ -148,6 +149,48 @@ A total of 999 permutations were used for permutation-based significance assessm
 - Randomized results are not statistically significant at the 0.05 significance level.
 - The comparison demonstrates how randomizing population allocation changes the observed spatial autocorrelation pattern.
 
+### 8.1 Neighbour Connectivity
+
+![Neighbour Connectivity](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/results/figures/Graph_3_Neighbour_Connectivity.png)
+
+### 8.2 KNN Moran's I Comparison
+
+![Moran's I KNN Comparison](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/results/figures/Morans_I_KNN_6_Original_vs_Randomized.png)
+
+### 8.3 Distance Band Moran's I Comparison
+
+![Moran's I Distance Band Comparison](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/results/figures/Morans_I_Distance_Band_Original_vs_Randomized.png)
+
+### 8.4 Moran Scatterplots
+
+**KNN (k=6)**
+
+![Moran Scatterplot KNN](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/results/figures/Morans_Scatterplot_KNN_6.png)
+
+**Distance Band**
+
+![Moran Scatterplot Distance Band](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/results/figures/Morans_Scatterplot_Distance_Band.png)
+
+### 8.5 Permutation Distributions
+
+**KNN (k=6)**
+
+![Permutation Original KNN](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/results/figures/Permutation_Original_KNN_6.png)
+
+**Distance Band**
+
+![Permutation Original Distance Band](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/results/figures/Permutation_Original_Distance_Band.png)
+
+### 8.6 Z-Score Comparison
+
+**KNN (k=6)**
+
+![Moran Z Score KNN](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/results/figures/Morans_ZScore_KNN_6.png)
+
+**Distance Band**
+
+![Moran Z Score Distance Band](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/results/figures/Morans_ZScore_Distance_Band.png)
+
 ## 9. Local Moran's I (LISA) Analysis
 
 Local Indicators of Spatial Association (LISA) identify local clusters and spatial outliers.
@@ -220,6 +263,10 @@ The project also examines Pakistan's elevation distribution using SRTM Digital E
 
 ![Original Elevation Map](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/maps/2D/Pakistan_Elevation_Map_Final.png)
 
+### Randomized Elevation Map
+
+![Randomized Elevation Map](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/maps/2D/Pakistan_Elevation_Randomized_Map.png)
+
 ### Original vs Randomized Elevation
 
 ![Original vs Randomized Elevation](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/maps/2D/Pakistan_Elevation_Original_vs_Randomized.png)
@@ -240,9 +287,19 @@ This changes the spatial arrangement of elevation values while maintaining their
 
 ## 12. 3D Elevation Visualization
 
-Three-dimensional elevation visualization is a separate component of the project, intended to provide a perspective of Pakistan's terrain and support comparison of original and randomized elevation surfaces.
+Three-dimensional visualizations provide a perspective of Pakistan's terrain and allow visual comparison between original and randomized elevation surfaces.
 
-3D map images are not embedded in this README version because their current GitHub filenames and upload paths have not yet been verified.
+### Original Elevation — 3D
+
+![Original Elevation 3D](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/maps/3D/Pakistan_Original_Elevation_3D.png)
+
+### Randomized Elevation — 3D
+
+![Randomized Elevation 3D](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/maps/3D/Pakistan_Randomized_Elevation_3D.png)
+
+### Original vs Randomized Elevation — 3D
+
+![Original vs Randomized Elevation 3D](https://raw.githubusercontent.com/RaiAftabGIS/GeoAnalytics/main/maps/3D/Pakistan_Original_vs_Randomized_3D.png)
 
 ## 13. Key Research Findings
 
@@ -322,7 +379,7 @@ GeoAnalytics/
 
 **How does population distribution across Pakistan exhibit spatial autocorrelation, and how do these spatial patterns differ between the original and randomized population datasets?**
 
-The project addresses this question through global and local spatial statistics, hot spot analysis, multi-resolution population visualization, and elevation-based visual comparisons.
+The project addresses this question through global and local spatial statistics, hot spot analysis, multi-resolution population visualization, and elevation-based comparisons.
 
 ## 18. Project Status
 
@@ -336,8 +393,10 @@ The project addresses this question through global and local spatial statistics,
 - [x] Global Moran's I analysis
 - [x] Local Moran's I (LISA) analysis
 - [x] Getis-Ord Gi* hot spot analysis
+- [x] Moran's I statistical graphs
 - [x] 2D elevation visualization
 - [x] Original and randomized elevation comparison
+- [x] 3D elevation visualization
 
 ## 19. License
 
